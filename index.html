@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog photo audit</title>
+<style>
+:root{color-scheme:light;--paper:#f4eee3;--ink:#26342b;--green:#193c32;--red:#a13f29;--rule:#c9c0ae}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif;border-top:8px solid var(--green)}
+main{max-width:1280px;margin:auto;padding:32px clamp(16px,5vw,60px) 48px}.mast{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:18px;color:var(--green);font:600 12px/1.45 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.32fr);gap:clamp(20px,4vw,60px);align-items:center;margin:40px 0}
+h1,h2,strong.big{font-family:Georgia,serif}h1{font-size:clamp(44px,5.9vw,93px);line-height:.98;letter-spacing:-.05em;margin:0 0 24px}h1 span{display:block;color:var(--red)}
+h2{font-size:34px;letter-spacing:-.025em;line-height:1.05;margin:0 0 18px}.hero p{font-size:17px;max-width:35ch}.alert{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:white;padding:10px 14px;border-radius:4px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:0;background:#fbf7ef;min-width:0}figure img{width:100%;height:auto;display:block}
+figcaption{padding:11px 13px 15px;border-top:4px solid var(--green)}figure+figure figcaption{border-color:var(--red)}figcaption strong{font:700 clamp(17px,2.1vw,29px)/1.15 Georgia,serif;display:block;margin:4px 0}figcaption small{font:12px Consolas,monospace;color:#48574c}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:22px 26px;background:var(--green);color:#f9f2df;margin-bottom:45px;border-radius:8px}.metrics article+article{border-left:1px solid #7a9688;padding-left:18px}.big{display:block;font-size:clamp(46px,6vw,79px);line-height:1.05}.metrics p{margin:1px 0 0}.metrics small{color:#cddbd0}
+.results{border:1px solid var(--rule);padding:clamp(12px,3vw,27px);border-radius:8px;background:#fbf7ef}.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}label{font-weight:650}select{font:inherit;padding:5px 8px;max-width:100%;border:1px solid #786c61;border-radius:4px;background:#fff;color:var(--ink)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:.55em .45em;border-bottom:1px solid #ded6ca;overflow-wrap:anywhere}th{font-size:.86rem}th:first-child{width:40%}footer{margin-top:30px;color:#405348}
+@media(max-width:710px){.hero{grid-template-columns:1fr}.mast span+span{text-align:right}.metrics{gap:9px;padding:16px}.metrics article+article{padding-left:8px}.metrics p,.metrics small{font-size:12px}.big{font-size:44px}}
+@media(max-width:370px){.metrics{grid-template-columns:1fr}.metrics article+article{border-left:0;border-top:1px solid #7a9688;padding:10px 0 0}}
+</style>
+<main>
+  <div class="mast"><span>Catalog photo audit</span><span>Independent holdout · synthetic products</span></div>
+  <section class="hero">
+    <div><h1>Right filename.<span>Wrong product.</span></h1><p>The incoming photo used the expected SKU in its filename. Its visible proof tag pointed to a different size and pack count.</p><span class="alert" id="status">Blocked for replacement</span></div>
+    <div class="pair">
+      <figure><img src="sample-expected.jpg" alt="Expected illustrated product package"><figcaption>Expected listing photo<strong id="variant-before"></strong><small id="sku-before"></small></figcaption></figure>
+      <figure><img src="sample-incoming.jpg" alt="Incoming size and count variant"><figcaption>Incoming photo<strong id="variant-after"></strong><small id="sku-after"></small></figcaption></figure>
+    </div>
+  </section>
+  <section class="metrics" aria-label="Holdout results">
+    <article><strong class="big" id="merges"></strong><p>Unsafe merges</p><small id="baseline"></small></article>
+    <article><strong class="big" id="duplicates"></strong><p>Repeated photos found</p><small id="total-repeats"></small></article>
+    <article><strong class="big" id="wrong"></strong><p>Wrong photos flagged</p><small id="review"></small></article>
+  </section>
+  <section class="results">
+    <h2>What the audit caught</h2>
+    <div class="filters"><label for="filter">Scenario</label><select id="filter"><option value="all">All scenarios</option></select></div>
+    <table><thead><tr><th>Scenario</th><th>Pairs</th><th>Correct</th><th>Hash-only false merges</th></tr></thead><tbody id="scenario-rows"></tbody></table>
+  </section>
+  <footer id="scope"></footer>
+</main>
+<script src="evidence.js"></script>
+<script>
+const evidence = window.catalogEvidence;
+const fmt = value => Number(value || 0).toLocaleString("en-US");
+const set = (id, value) => document.getElementById(id).textContent = value;
+const label = text => text.split("_").join(" ").replace(/^./, c => c.toUpperCase());
+const totals = evidence.totals;
+set("variant-before", evidence.example.expected);
+set("variant-after", evidence.example.incoming);
+set("sku-before", "Proof ID " + evidence.example.slot);
+set("sku-after", "Proof ID " + evidence.example.observed);
+set("merges", fmt(totals.false_merges));
+set("baseline", fmt(totals.baseline_false_merges) + " with a visual hash alone");
+set("duplicates", fmt(totals.expected_duplicate - totals.missed_duplicates));
+set("total-repeats", "of " + fmt(totals.expected_duplicate) + " verified repeats");
+set("wrong", fmt(totals.wrong_photos_flagged));
+set("review", fmt(totals.manual_review) + " unreadable tags sent to review");
+set("scope", fmt(totals.cases) + " comparisons · " + fmt(totals.image_files) + " image files · " + fmt(totals.held_out_families) + " unseen product families");
+const select = document.getElementById("filter");
+for (const name of Object.keys(evidence.scenarios)) {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = label(name);
+  select.appendChild(option);
+}
+function showScenarios() {
+  const body = document.getElementById("scenario-rows");
+  body.replaceChildren();
+  for (const [name, metric] of Object.entries(evidence.scenarios)) {
+    if (select.value !== "all" && select.value !== name) continue;
+    const row = body.insertRow();
+    for (const value of [label(name), fmt(metric.cases), fmt(metric.correct), fmt(metric.baseline_false_merges)]) row.insertCell().textContent = value;
+  }
+}
+function route() {
+  if ([...select.options].some(option => option.value === location.hash.slice(1))) select.value = location.hash.slice(1);
+  showScenarios();
+}
+select.addEventListener("change", () => {
+  location.hash = select.value;
+  showScenarios();
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</html>

@@ -1,0 +1,85 @@
+{
+  "device": {
+    "name": "NVIDIA GeForce RTX 5090",
+    "vendor": "NVIDIA Corporation",
+    "platform": "NVIDIA CUDA",
+    "driver": "621.47",
+    "version": "OpenCL 3.0 CUDA",
+    "type": "OpenCL GPU",
+    "profiling": true,
+    "initialization_ms": 897.9206999938469,
+    "compile_ms": {
+      "photo_score": 68.33420001203194
+    }
+  },
+  "input_pairs": 2160,
+  "input_feature_floats_per_photo": 3072,
+  "warmups_per_backend": 2,
+  "matched_scoring_repeats": 7,
+  "cpu_score_ms": [
+    25.507899990770966,
+    26.088700018590316,
+    31.266900012269616,
+    27.690499991877005,
+    26.021700003184378,
+    27.851799997733906,
+    27.484400023240596
+  ],
+  "gpu_score_ms": [
+    {
+      "upload_ms": 3.205899993190542,
+      "profiled_kernel_ms": 0.229408,
+      "download_ms": 0.0805000017862767,
+      "score_with_transfers_ms": 3.8312999822665006
+    },
+    {
+      "upload_ms": 3.4087999956682324,
+      "profiled_kernel_ms": 0.15395199999999998,
+      "download_ms": 0.06930000381544232,
+      "score_with_transfers_ms": 3.904899989720434
+    },
+    {
+      "upload_ms": 3.528000001097098,
+      "profiled_kernel_ms": 0.173888,
+      "download_ms": 0.05949998740106821,
+      "score_with_transfers_ms": 4.019999993033707
+    },
+    {
+      "upload_ms": 3.4506999945733696,
+      "profiled_kernel_ms": 0.14832,
+      "download_ms": 0.06590000702999532,
+      "score_with_transfers_ms": 3.9308999839704484
+    },
+    {
+      "upload_ms": 3.3750000002328306,
+      "profiled_kernel_ms": 4.278944,
+      "download_ms": 0.06910000229254365,
+      "score_with_transfers_ms": 8.139299985487014
+    },
+    {
+      "upload_ms": 3.595999995013699,
+      "profiled_kernel_ms": 0.170624,
+      "download_ms": 0.06739998934790492,
+      "score_with_transfers_ms": 4.0969999972730875
+    },
+    {
+      "upload_ms": 3.3721000072546303,
+      "profiled_kernel_ms": 0.15254399999999999,
+      "download_ms": 0.08090000483207405,
+      "score_with_transfers_ms": 3.860500000882894
+    }
+  ],
+  "cpu_median_ms": 27.484400023240596,
+  "gpu_medians_ms": {
+    "upload_ms": 3.4087999956682324,
+    "profiled_kernel_ms": 0.170624,
+    "download_ms": 0.06910000229254365,
+    "score_with_transfers_ms": 3.9308999839704484
+  },
+  "initial_decode_ms": 8170.308400003705,
+  "pipeline_runs": [],
+  "maximum_absolute_error": 2.384185791015625e-06,
+  "decisions_equal": true,
+  "tolerance_abs": 0.00012,
+  "tolerance_relative": 2e-05
+}

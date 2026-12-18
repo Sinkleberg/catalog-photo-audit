@@ -1,0 +1,124 @@
+{
+  "device": {
+    "name": "NVIDIA GeForce RTX 5090",
+    "vendor": "NVIDIA Corporation",
+    "platform": "NVIDIA CUDA",
+    "driver": "621.47",
+    "version": "OpenCL 3.0 CUDA",
+    "type": "OpenCL GPU",
+    "profiling": true,
+    "initialization_ms": 887.3365000181366,
+    "compile_ms": {
+      "photo_score": 164.25910001271404
+    }
+  },
+  "input_pairs": 2160,
+  "input_feature_floats_per_photo": 3072,
+  "warmups_per_backend": 2,
+  "matched_scoring_repeats": 7,
+  "cpu_score_ms": [
+    25.140500016277656,
+    25.086999987252057,
+    26.30430000135675,
+    26.573399984044954,
+    26.47020001313649,
+    24.86559998942539,
+    24.75019998382777
+  ],
+  "gpu_score_ms": [
+    {
+      "upload_ms": 3.248000022722408,
+      "profiled_kernel_ms": 0.135104,
+      "download_ms": 0.06880000000819564,
+      "score_with_transfers_ms": 3.68769999477081
+    },
+    {
+      "upload_ms": 3.3758000063244253,
+      "profiled_kernel_ms": 0.187296,
+      "download_ms": 0.05299999611452222,
+      "score_with_transfers_ms": 3.869500011205673
+    },
+    {
+      "upload_ms": 3.3149000082630664,
+      "profiled_kernel_ms": 0.147808,
+      "download_ms": 0.058200006606057286,
+      "score_with_transfers_ms": 3.7988999974913895
+    },
+    {
+      "upload_ms": 3.4937999735120684,
+      "profiled_kernel_ms": 0.192768,
+      "download_ms": 0.04339998122304678,
+      "score_with_transfers_ms": 4.040899977553636
+    },
+    {
+      "upload_ms": 3.2073000038508326,
+      "profiled_kernel_ms": 0.147136,
+      "download_ms": 0.06589997792616487,
+      "score_with_transfers_ms": 3.7530999979935586
+    },
+    {
+      "upload_ms": 3.2743999909143895,
+      "profiled_kernel_ms": 0.141376,
+      "download_ms": 0.055199983762577176,
+      "score_with_transfers_ms": 3.7386999756563455
+    },
+    {
+      "upload_ms": 3.2875000033527613,
+      "profiled_kernel_ms": 0.138176,
+      "download_ms": 0.05830000736750662,
+      "score_with_transfers_ms": 3.7497000012081116
+    }
+  ],
+  "cpu_median_ms": 25.140500016277656,
+  "gpu_medians_ms": {
+    "upload_ms": 3.2875000033527613,
+    "profiled_kernel_ms": 0.147136,
+    "download_ms": 0.058200006606057286,
+    "score_with_transfers_ms": 3.7530999979935586
+  },
+  "initial_decode_ms": 6928.921800019452,
+  "pipeline_runs": [
+    {
+      "backend": "cpu",
+      "decode_ms": 6176.851299998816,
+      "complete_ms": 6208.251200005179,
+      "final_decisions_ms": 5.69819999509491,
+      "scoring": 25.669900001958013
+    },
+    {
+      "backend": "gpu",
+      "decode_ms": 6168.036500021117,
+      "complete_ms": 6189.791799988598,
+      "final_decisions_ms": 2.9728999943472445,
+      "scoring": {
+        "upload_ms": 15.235200000461191,
+        "profiled_kernel_ms": 1.83616,
+        "download_ms": 0.06749999010935426,
+        "score_with_transfers_ms": 17.475100001320243
+      }
+    },
+    {
+      "backend": "gpu",
+      "decode_ms": 6183.570300025167,
+      "complete_ms": 6196.980099979555,
+      "final_decisions_ms": 3.0208000098355114,
+      "scoring": {
+        "upload_ms": 7.8956000215839595,
+        "profiled_kernel_ms": 0.844032,
+        "download_ms": 0.05269999383017421,
+        "score_with_transfers_ms": 9.08509999862872
+      }
+    },
+    {
+      "backend": "cpu",
+      "decode_ms": 6179.627200006507,
+      "complete_ms": 6209.67360000941,
+      "final_decisions_ms": 3.029600018635392,
+      "scoring": 25.706200016429648
+    }
+  ],
+  "maximum_absolute_error": 2.384185791015625e-06,
+  "decisions_equal": true,
+  "tolerance_abs": 0.00012,
+  "tolerance_relative": 2e-05
+}
