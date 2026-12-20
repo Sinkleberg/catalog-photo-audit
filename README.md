@@ -1,5 +1,7 @@
 # Catalog photo audit
 
+![Photo review. The reference shows two 250 g packs and the incoming photo shows one 500 g pack. Both weigh the same.](evidence/cover.png)
+
 Pairwise pre-publication QA for catalog photos with visible proof IDs. It checks that an incoming photo belongs to the expected SKU before comparing it with the approved image. Anything unreadable goes to review.
 
 ![Synthetic catalog audit showing an expected product and a mismatched incoming photo](preview.png)
